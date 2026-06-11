@@ -39,9 +39,8 @@ INSTAGRAM = 2
 FACEBOOK = 3
 APPLE = 4
 
-"""
-Device
-"""
-DEVICE_TYPE = ((1, "Android"), (2, "IOS"))
-ANDROID = 1
-IOS = 2
+
+NOTIFICATION_TYPES = (
+        ("hello", "Hello"),
+        ("bye", "Bye")
+    )

@@ -23,7 +23,8 @@ REDIS_URL = os.getenv("CELERY_BROKER_URL", "redis://redis:6379/0")
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = os.getenv("EMAIL_HOST")
-EMAIL_USE_TLS = True
+EMAIL_USE_TLS = False # check this when sending email, False for local to use MailHog, True for SMTP
+EMAIL_USE_SSL = False
 EMAIL_PORT = os.getenv("EMAIL_PORT")
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")

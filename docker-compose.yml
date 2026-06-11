@@ -12,7 +12,7 @@ services:
     env_file:
       - ./.envs/local/.django
     ports:
-      - 8001:8000
+      - 8000:8000
     depends_on:
       - db
   db:
@@ -27,7 +27,7 @@ services:
     image: adminer
     restart: always
     ports:
-      - 8000:8080
+      - 8001:8080
   nginx:
     build:
       context: .
@@ -48,11 +48,24 @@ services:
       - django
       - redis
     ports: []
-
+    entrypoint: []
+    
+  celery-beat:
+    <<: *django
+    command: celery -A core beat --loglevel=info
+    depends_on:
+      - django
+      - redis
+    ports: []
     entrypoint: []
     
   redis:
     image: "redis:alpine"
     ports: []
 
+  mailhog:
+      image: mailhog/mailhog
+      ports:
+        - "1025:1025"
+        - "8025:8025"
     
